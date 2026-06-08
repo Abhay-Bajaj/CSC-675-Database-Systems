@@ -73,7 +73,7 @@ Once the repository is cloned, each team member must:
 
 | Team Member       | SFSU Email Address     | GitHub Username      | Roles (optional)    |
 |-------------------|------------------------|----------------------|---------------------|
-| [Enter full name] | [Enter SFSU email]     | [Enter GitHub user]  | Team Lead           |
+| Aniket Soni       | asoni@sfsu.edu         | [aniket-debug-cmd]   | Team Lead           |
 | [Jared Fanning]   |  [jfanning@sfsu.edu]   | [jaredmfan]          | [Enter GitHub user] |
 | [Enter full name] | [Enter SFSU email]     | [Enter GitHub user]  | [Enter GitHub user] |
 | [Enter full name] | [Enter SFSU email]     | [Enter GitHub user]  | [Enter GitHub user] |
