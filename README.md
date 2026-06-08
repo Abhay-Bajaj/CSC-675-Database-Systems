@@ -74,7 +74,7 @@ Once the repository is cloned, each team member must:
 | Team Member       | SFSU Email Address     | GitHub Username      | Roles (optional)    |
 |-------------------|------------------------|----------------------|---------------------|
 | [Enter full name] | [Enter SFSU email]     | [Enter GitHub user]  | Team Lead           |
-| [Enter full name] | [Enter SFSU email]     | [Enter GitHub user]  | [Enter GitHub user] |
+| [Jared Fanning]   |  [jfanning@sfsu.edu]   | [jaredmfan]          | [Enter GitHub user] |
 | [Enter full name] | [Enter SFSU email]     | [Enter GitHub user]  | [Enter GitHub user] |
 | [Enter full name] | [Enter SFSU email]     | [Enter GitHub user]  | [Enter GitHub user] |
 | [Enter full name] | [Enter SFSU email]     | [Enter GitHub user]  | [Enter GitHub user] |
@@ -91,7 +91,7 @@ Once brainstormed and approved by the instructor, add your team alias and your p
 
 | Team Alias | Project Title | Project Description |
 |-----------|---------------|---------------------|
-| [Alias]   | [Title]       | [Brief description] |
+| [Goat]   | [Title]       | [Brief description] |
 
 Once your team alias is determined, update your repository URL and replace your username with your team alias. For 
 example, if my team alias is `overlords`, a repository originally named:
