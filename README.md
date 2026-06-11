@@ -89,7 +89,7 @@ Once brainstormed and approved by the instructor, add your team alias and your p
 
 | Team Alias | Project Title | Project Description |
 |-----------|---------------|---------------------|
-| [Goat]   | [Title]       | [Brief description] |
+| [Goat]   | [Digital Media Library System]       | [A centralized platform for organizing, searching, managing, and checking out digital media using role-based access control and a customized classification system.] |
 
 Once your team alias is determined, update your repository URL and replace your username with your team alias. For 
 example, if my team alias is `overlords`, a repository originally named:
