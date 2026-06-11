@@ -163,7 +163,7 @@ Start early to avoid stress later. This project is an opportunity to build a sys
 
 ## Copyright
 
-© 2026 Team Alias. All rights reserved.
+© 2026 Goat. All rights reserved.
 
 Each team must replace **Team Alias** with their approved team alias. Repositories that do not update this section will be considered incomplete.
 
