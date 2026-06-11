@@ -76,7 +76,7 @@ Once the repository is cloned, each team member must:
 | Aniket Soni       | asoni@sfsu.edu         | [aniket-debug-cmd]   | Team Lead           |
 | [Jared Fanning]   |  [jfanning@sfsu.edu]   | [jaredmfan]          | [Enter GitHub user] |
 | Kashif Zada       | kzada@sfsu.edu         | Kashifzada           | [Enter GitHub user] |
-| [Enter full name] | [Enter SFSU email]     | [Enter GitHub user]  | [Enter GitHub user] |
+| Tracy Brown       | tbrown39@sfsu.edu      | tsb6670              | Team Member         |
 | [Enter full name] | [Enter SFSU email]     | [Enter GitHub user]  | [Enter GitHub user] |
 | [Enter full name] | [Enter SFSU email]     | [Enter GitHub user]  | [Enter GitHub user] |
 
