@@ -1,3 +1,4 @@
+[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/UFSp7hKF)
 # CSC 675/775 — Database Systems  
 **Semester Project Repository**
 
@@ -72,13 +73,11 @@ Once the repository is cloned, each team member must:
 
 | Team Member       | SFSU Email Address     | GitHub Username      | Roles (optional)    |
 |-------------------|------------------------|----------------------|---------------------|
-| [Enter full name] | [Enter SFSU email]     | [Enter GitHub user]  | Team Lead           |
-| [Enter full name] | [Enter SFSU email]     | [Enter GitHub user]  | [Enter GitHub user] |
-| [Enter full name] | [Enter SFSU email]     | [Enter GitHub user]  | [Enter GitHub user] |
-| [Enter full name] | [Enter SFSU email]     | [Enter GitHub user]  | [Enter GitHub user] |
-| [Enter full name] | [Enter SFSU email]     | [Enter GitHub user]  | [Enter GitHub user] |
-| [Enter full name] | [Enter SFSU email]     | [Enter GitHub user]  | [Enter GitHub user] |
-
+| Aniket Soni       | asoni@sfsu.edu         | aniket-debug-cmd     | Team Lead           |
+| Jared Fanning     | jfanning@sfsu.edu      | jaredmfan            | Team Member         |
+| Kashif Zada       | kzada@sfsu.edu         | Kashifzada           | Team Member         |
+| Tracy Brown       | tbrown39@sfsu.edu      | tsb6670              | Team Member         |
+| Abhay Bajaj       | abaja@sfsu.edu         | Abhay-Bajaj          | Team Member         |
 
 ##
 
@@ -90,7 +89,7 @@ Once brainstormed and approved by the instructor, add your team alias and your p
 
 | Team Alias | Project Title | Project Description |
 |-----------|---------------|---------------------|
-| [Alias]   | [Title]       | [Brief description] |
+| [Goat]   | [Title]       | [Brief description] |
 
 Once your team alias is determined, update your repository URL and replace your username with your team alias. For 
 example, if my team alias is `overlords`, a repository originally named:
