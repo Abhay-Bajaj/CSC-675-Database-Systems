@@ -4,7 +4,9 @@ create table MediaLibrarySystem.MediaVolumeReviewsTimeStamp
         primary key,
     media_reviews_recid           int                                   not null,
     record_timestamp              timestamp default current_timestamp() null,
-    constraint media_reviews_recid
-        unique (media_reviews_recid)
+    constraint uq_media_reviews_recid_MediaVolumeReviewsTimeStamp
+        unique (media_reviews_recid),
+    constraint fk_media_reviews_recid_MediaVolumeReviewsTimeStamp
+        foreign key (media_reviews_recid) references MediaLibrarySystem.MediaVolumeReviews (media_reviews_recid)
 );
 

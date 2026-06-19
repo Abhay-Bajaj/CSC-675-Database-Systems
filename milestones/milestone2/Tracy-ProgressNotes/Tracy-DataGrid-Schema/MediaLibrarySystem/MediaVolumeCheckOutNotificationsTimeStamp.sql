@@ -4,7 +4,9 @@ create table MediaLibrarySystem.MediaVolumeCheckOutNotificationsTimeStamp
         primary key,
     mediavol_checkout_notification_recid           int                                   not null,
     record_timestamp                               timestamp default current_timestamp() null,
-    constraint mediavol_checkout_notification_recid
-        unique (mediavol_checkout_notification_recid)
+    constraint uq_mediavol_checkout_notification_recid_NotificationsTimeStamp
+        unique (mediavol_checkout_notification_recid),
+    constraint fk_mediavol_checkout_notification_recid_NotificationsTimeStamp
+        foreign key (mediavol_checkout_notification_recid) references MediaLibrarySystem.MediaVolumeCheckOutNotifications (mediavol_checkout_notification_recid)
 );
 

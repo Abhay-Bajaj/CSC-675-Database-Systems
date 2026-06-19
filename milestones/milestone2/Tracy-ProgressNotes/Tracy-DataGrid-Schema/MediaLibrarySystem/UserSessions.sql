@@ -5,9 +5,9 @@ create table MediaLibrarySystem.UserSessions
     useracc_recid    int        not null,
     sessionkey       char(32)   not null,
     isactive         tinyint(1) not null,
-    constraint sessionkey
+    constraint sessionkey_UserSessions
         unique (sessionkey),
-    constraint useracc_recid
-        unique (useracc_recid)
+    constraint fk_useracc_recid_UserSessions
+        foreign key (useracc_recid) references MediaLibrarySystem.UserAccounts (useracc_recid)
 );
 

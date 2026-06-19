@@ -4,7 +4,9 @@ create table MediaLibrarySystem.UserAccountPaymentTransactionsTimeStamp
         primary key,
     usracc_paytrans_recid           int                                   not null,
     record_timestamp                timestamp default current_timestamp() null,
-    constraint usracc_paytrans_recid
-        unique (usracc_paytrans_recid)
+    constraint uq_usracc_paytrans_recid_PaymentTransactionsTimeStamp
+        unique (usracc_paytrans_recid),
+    constraint fk_usracc_paytrans_recid_PaymentTransactionsTimeStamp
+        foreign key (usracc_paytrans_recid) references MediaLibrarySystem.UserAccountPaymentTransactions (usracc_paytrans_recid)
 );
 

@@ -4,7 +4,9 @@ create table MediaLibrarySystem.MediaVolumeCheckOutsTimeStamp
         primary key,
     mchkout_recid                 int                                   not null,
     record_timestamp              timestamp default current_timestamp() null,
-    constraint mchkout_recid
-        unique (mchkout_recid)
+    constraint uq_mchkout_recid_MediaVolumeCheckOutsTimeStamp
+        unique (mchkout_recid),
+    constraint fk_mchkout_recid_MediaVolumeCheckOutsTimeStamp
+        foreign key (mchkout_recid) references MediaLibrarySystem.MediaVolumeCheckOuts (mchkout_recid)
 );
 

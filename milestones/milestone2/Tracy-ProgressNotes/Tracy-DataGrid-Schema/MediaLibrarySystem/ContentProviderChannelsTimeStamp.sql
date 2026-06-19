@@ -4,7 +4,9 @@ create table MediaLibrarySystem.ContentProviderChannelsTimeStamp
         primary key,
     channel_recid           int                                   not null,
     record_timestamp        timestamp default current_timestamp() null,
-    constraint channel_recid
-        unique (channel_recid)
+    constraint uq_channel_recid_ContentProviderChannelsTimeStamp
+        unique (channel_recid),
+    constraint fk_channel_recid_ContentProviderChannelsTimeStamp
+        foreign key (channel_recid) references MediaLibrarySystem.ContentProviderChannels (channel_recid)
 );
 

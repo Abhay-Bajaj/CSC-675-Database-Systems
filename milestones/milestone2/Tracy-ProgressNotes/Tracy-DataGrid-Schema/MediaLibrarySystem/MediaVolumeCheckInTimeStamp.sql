@@ -4,7 +4,9 @@ create table MediaLibrarySystem.MediaVolumeCheckInTimeStamp
         primary key,
     mchekin_date_recid      int                                   not null,
     record_timestamp        timestamp default current_timestamp() null,
-    constraint mchekin_date_recid
-        unique (mchekin_date_recid)
+    constraint uq_mchekin_date_recid_MediaVolumeCheckInTimeStamp
+        unique (mchekin_date_recid),
+    constraint fk_mchekin_date_recid_MediaVolumeCheckInTimeStamp
+        foreign key (mchekin_date_recid) references MediaLibrarySystem.MediaVolumeCheckInDate (mchekin_date_recid)
 );
 

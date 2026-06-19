@@ -4,7 +4,9 @@ create table MediaLibrarySystem.UserAccountMessagesTimeStamp
         primary key,
     usracc_message_recid           int                                   not null,
     record_timestamp               timestamp default current_timestamp() null,
-    constraint usracc_message_recid
-        unique (usracc_message_recid)
+    constraint uq_usracc_message_recid_UserAccountMessagesTimeStamp
+        unique (usracc_message_recid),
+    constraint fk_usracc_message_recid_UserAccountMessagesTimeStamp
+        foreign key (usracc_message_recid) references MediaLibrarySystem.UserAccountMessages (usracc_message_recid)
 );
 

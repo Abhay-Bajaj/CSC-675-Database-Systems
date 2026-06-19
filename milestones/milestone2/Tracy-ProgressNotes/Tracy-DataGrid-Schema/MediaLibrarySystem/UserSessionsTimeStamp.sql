@@ -4,7 +4,9 @@ create table MediaLibrarySystem.UserSessionsTimeStamp
         primary key,
     usrsession_recid           int                                   not null,
     record_timestamp           timestamp default current_timestamp() null,
-    constraint usrsession_recid
-        unique (usrsession_recid)
+    constraint uq_usrsession_recid_UserSessionsTimeStamp
+        unique (usrsession_recid),
+    constraint fk_usrsession_recid_UserSessionsTimeStamp
+        foreign key (usrsession_recid) references MediaLibrarySystem.UserSessions (usrsession_recid)
 );
 

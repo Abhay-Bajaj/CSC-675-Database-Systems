@@ -5,7 +5,9 @@ create table MediaLibrarySystem.MediaVolumeCatalog
     mediavl_recid         int     not null,
     media_sysdec_recid    int     not null,
     cutternumber          char(3) not null,
-    constraint mediavl_recid
-        unique (mediavl_recid)
+    constraint uq_mediavl_recid_MediaVolumeCatalog
+        unique (mediavl_recid),
+    constraint fk_mediavl_recid_MediaVolumeCatalog
+        foreign key (mediavl_recid) references MediaLibrarySystem.MediaVolumes (mediavl_recid)
 );
 

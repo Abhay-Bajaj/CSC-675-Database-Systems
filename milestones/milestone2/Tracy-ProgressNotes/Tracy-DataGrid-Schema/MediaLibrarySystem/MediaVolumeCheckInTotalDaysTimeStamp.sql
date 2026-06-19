@@ -4,7 +4,9 @@ create table MediaLibrarySystem.MediaVolumeCheckInTotalDaysTimeStamp
         primary key,
     mediacheckin_datedays_recid            int                                   not null,
     record_timestamp                       timestamp default current_timestamp() null,
-    constraint mediacheckin_datedays_recid
-        unique (mediacheckin_datedays_recid)
+    constraint uq_mediacheckin_datedays_recid_CheckInTotalDaysTimeStamp
+        unique (mediacheckin_datedays_recid),
+    constraint fk_mediacheckin_datedays_recid_CheckInTotalDaysTimeStamp
+        foreign key (mediacheckin_datedays_recid) references MediaLibrarySystem.MediaVolumeCheckInTotalDays (mediacheckin_datedays_recid)
 );
 

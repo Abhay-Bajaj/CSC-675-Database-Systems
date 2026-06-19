@@ -4,7 +4,9 @@ create table MediaLibrarySystem.RegisteredUsersTimeStamp
         primary key,
     reguser_recid           int                                   not null,
     record_timestamp        timestamp default current_timestamp() null,
-    constraint reguser_recid
-        unique (reguser_recid)
+    constraint uq_reguser_recid_RegisteredUsersTimeStamp
+        unique (reguser_recid),
+    constraint fk_reguser_recid_RegisteredUsersTimeStamp
+        foreign key (reguser_recid) references MediaLibrarySystem.RegisteredUsers (reguser_recid)
 );
 

@@ -4,7 +4,7 @@ create table MediaLibrarySystem.ContentProviderChannels
         primary key,
     channel_name  varchar(255) not null,
     useracc_recid int          not null,
-    constraint channel_name
+    constraint channel_name_ContentProviderChannels
         unique (channel_name)
 );
 

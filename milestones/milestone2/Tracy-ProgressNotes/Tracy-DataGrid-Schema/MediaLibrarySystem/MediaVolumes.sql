@@ -8,7 +8,9 @@ create table MediaLibrarySystem.MediaVolumes
     volumefilepath varchar(255)  not null,
     volumesizemb   int default 0 not null,
     volumeviews    int default 0 not null,
-    constraint volumefilepath
-        unique (volumefilepath)
+    constraint uq_volumefilepath_MediaVolumes
+        unique (volumefilepath),
+    constraint fk_medtype_code_MediaVolumes
+        foreign key (medtype_code) references MediaLibrarySystem.MediaTypes (medtype_code)
 );
 

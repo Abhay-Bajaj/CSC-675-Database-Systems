@@ -4,7 +4,9 @@ create table MediaLibrarySystem.UserAccountSubscriptionsTimeStamp
         primary key,
     useracc_subr_recid           int                                   not null,
     record_timestamp             timestamp default current_timestamp() null,
-    constraint useracc_subr_recid
-        unique (useracc_subr_recid)
+    constraint uq_useracc_subr_recid_UserAccountSubscriptionsTimeStamp
+        unique (useracc_subr_recid),
+    constraint fk_useracc_subr_recid_UserAccountSubscriptionsTimeStamp
+        foreign key (useracc_subr_recid) references MediaLibrarySystem.UserAccountSubscriptions (useracc_subr_recid)
 );
 

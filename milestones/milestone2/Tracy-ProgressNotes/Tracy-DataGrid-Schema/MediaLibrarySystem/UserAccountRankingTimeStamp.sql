@@ -4,7 +4,9 @@ create table MediaLibrarySystem.UserAccountRankingTimeStamp
         primary key,
     media_rank_recid           int                                   not null,
     record_timestamp           timestamp default current_timestamp() null,
-    constraint media_rank_recid
-        unique (media_rank_recid)
+    constraint uq_media_rank_recid_UserAccountRankingTimeStamp
+        unique (media_rank_recid),
+    constraint fk_media_rank_recid_UserAccountRankingTimeStamp
+        foreign key (media_rank_recid) references MediaLibrarySystem.MediaVolumeRankings (media_rank_recid)
 );
 

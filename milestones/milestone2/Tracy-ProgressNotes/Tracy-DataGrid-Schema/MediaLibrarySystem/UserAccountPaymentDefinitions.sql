@@ -8,9 +8,13 @@ create table MediaLibrarySystem.UserAccountPaymentDefinitions
     creditcardexpmonth       char(2)                               null,
     creditcardexpyear        char(2)                               null,
     record_timestamp         timestamp default current_timestamp() null,
-    constraint creditcardnumber
+    constraint creditcardnumber_UserAccountPaymentDefinitions
         unique (creditcardnumber),
-    constraint useracc_recid
-        unique (useracc_recid)
+    constraint uq_useracc_recid_UserAccountPaymentDefinitions
+        unique (useracc_recid),
+    constraint fk_paymentdeftype_code_UserAccountPaymentDefinitions
+        foreign key (paymentdeftype_code) references MediaLibrarySystem.PaymentDefinitionTypes (paymentdeftype_code),
+    constraint fk_useracc_recid_UserAccountPaymentDefinitions
+        foreign key (useracc_recid) references MediaLibrarySystem.UserAccounts (useracc_recid)
 );
 

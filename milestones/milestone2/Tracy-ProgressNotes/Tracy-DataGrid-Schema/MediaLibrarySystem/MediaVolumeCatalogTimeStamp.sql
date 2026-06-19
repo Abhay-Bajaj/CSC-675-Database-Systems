@@ -4,7 +4,9 @@ create table MediaLibrarySystem.MediaVolumeCatalogTimeStamp
         primary key,
     mediavl_catalog_recid           int                                   not null,
     record_timestamp                timestamp default current_timestamp() null,
-    constraint mediavl_catalog_recid
-        unique (mediavl_catalog_recid)
+    constraint uq_mediavl_catalog_recid_MediaVolumeCatalogTimeStamp
+        unique (mediavl_catalog_recid),
+    constraint fk_mediavl_catalog_recid_MediaVolumeCatalogTimeStamp
+        foreign key (mediavl_catalog_recid) references MediaLibrarySystem.MediaVolumeCatalog (mediavl_catalog_recid)
 );
 

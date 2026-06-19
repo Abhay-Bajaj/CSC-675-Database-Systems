@@ -4,7 +4,9 @@ create table MediaLibrarySystem.AddressStateCitiesTimeStamp
         primary key,
     statecity_recid           int                                   not null,
     record_timestamp          timestamp default current_timestamp() null,
-    constraint statecity_recid
-        unique (statecity_recid)
+    constraint uq_statecity_recid_AddressStateCitiesTimeStamp
+        unique (statecity_recid),
+    constraint fk_statecity_recid_AddressStateCitiesTimeStamp
+        foreign key (statecity_recid) references MediaLibrarySystem.AddressStateCities (statecity_recid)
 );
 
