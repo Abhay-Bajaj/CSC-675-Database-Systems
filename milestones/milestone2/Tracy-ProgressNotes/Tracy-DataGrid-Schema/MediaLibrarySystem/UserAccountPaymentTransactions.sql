@@ -7,6 +7,5 @@ create table MediaLibrarySystem.UserAccountPaymentTransactions
     record_timestamp              timestamp default current_timestamp() null,
     constraint fk_useracc_paymentdef_subr_recid_AccountPaymentTransactions
         foreign key (useracc_paymentdef_subr_recid) references MediaLibrarySystem.UserAccountPaymentDefinitionSubscriptions (useracc_paymentdef_subr_recid)
-            on update cascade
 );
 

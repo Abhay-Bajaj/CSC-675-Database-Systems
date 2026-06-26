@@ -9,6 +9,5 @@ create table MediaLibrarySystem.MediaUploadTransactionsDates
         unique (useracc_mediavl_recid),
     constraint fk_useracc_mediavl_recid_MediaUploadTransactionsDate
         foreign key (useracc_mediavl_recid) references MediaLibrarySystem.MediaVolumeUserAccounts (useracc_mediavl_recid)
-            on update cascade
 );
 

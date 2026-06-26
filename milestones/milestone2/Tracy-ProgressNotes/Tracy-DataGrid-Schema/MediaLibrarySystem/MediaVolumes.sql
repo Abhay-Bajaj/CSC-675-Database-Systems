@@ -13,6 +13,5 @@ create table MediaLibrarySystem.MediaVolumes
         unique (volumefilepath),
     constraint fk_medtype_code_MediaVolumes
         foreign key (medtype_code) references MediaLibrarySystem.MediaTypes (medtype_code)
-            on update cascade
 );
 

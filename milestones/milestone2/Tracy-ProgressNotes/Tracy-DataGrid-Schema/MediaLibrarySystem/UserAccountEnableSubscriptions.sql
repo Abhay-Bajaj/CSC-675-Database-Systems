@@ -9,6 +9,5 @@ create table MediaLibrarySystem.UserAccountEnableSubscriptions
         unique (useracc_subr_recid),
     constraint fk_useracc_subr_recid_UserAccountEnableSubscriptions
         foreign key (useracc_subr_recid) references MediaLibrarySystem.UserAccountSubscriptions (useracc_subr_recid)
-            on update cascade
 );
 

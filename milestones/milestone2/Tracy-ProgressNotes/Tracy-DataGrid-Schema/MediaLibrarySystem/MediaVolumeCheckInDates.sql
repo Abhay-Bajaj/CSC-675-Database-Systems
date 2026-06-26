@@ -7,6 +7,5 @@ create table MediaLibrarySystem.MediaVolumeCheckInDates
     record_timestamp   timestamp default current_timestamp() null,
     constraint fk_mchkout_recid_MediaVolumeCheckInDates
         foreign key (mchkout_recid) references MediaLibrarySystem.MediaVolumeCheckOuts (mchkout_recid)
-            on update cascade
 );
 

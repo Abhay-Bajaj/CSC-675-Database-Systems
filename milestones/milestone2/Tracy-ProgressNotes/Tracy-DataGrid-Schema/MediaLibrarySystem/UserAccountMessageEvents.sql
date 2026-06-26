@@ -7,6 +7,5 @@ create table MediaLibrarySystem.UserAccountMessageEvents
     record_timestamp           timestamp default current_timestamp() null,
     constraint fk_usracc_message_event_recid_UserAccountMessageEvents
         foreign key (usracc_message_recid) references MediaLibrarySystem.UserAccountMessages (usracc_message_recid)
-            on update cascade
 );
 

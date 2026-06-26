@@ -10,13 +10,9 @@ SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,N
 -- -----------------------------------------------------
 -- Schema medialibrarysystem
 -- -----------------------------------------------------
-DROP SCHEMA IF EXISTS `medialibrarysystem` ;
-
--- -----------------------------------------------------
--- Schema medialibrarysystem
--- -----------------------------------------------------
-CREATE SCHEMA IF NOT EXISTS `medialibrarysystem` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci ;
-USE `medialibrarysystem` ;
+DROP DATABASE IF EXISTS MediaLibrarySystem;
+CREATE DATABASE IF NOT EXISTS MediaLibrarySystem;
+USE MediaLibrarySystem;
 
 -- -----------------------------------------------------
 -- Table `accounttypepermissions`
@@ -49,9 +45,7 @@ CREATE TABLE IF NOT EXISTS `accounttypes` (
   INDEX `fk_acctype_perm_code_AccountTypes` (`acctype_perm_code` ASC) VISIBLE,
   CONSTRAINT `fk_acctype_perm_code_AccountTypes`
     FOREIGN KEY (`acctype_perm_code`)
-    REFERENCES `accounttypepermissions` (`acctype_perm_code`)
-    ON DELETE RESTRICT
-    ON UPDATE CASCADE)
+    REFERENCES `accounttypepermissions` (`acctype_perm_code`))
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8mb4
 COLLATE = utf8mb4_0900_ai_ci;
@@ -67,8 +61,7 @@ CREATE TABLE IF NOT EXISTS `addressstatecities` (
   `addr_state` CHAR(2) NOT NULL,
   `addr_city` VARCHAR(255) NOT NULL,
   `record_timestamp` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
-  PRIMARY KEY (`statecity_recid`),
-  UNIQUE INDEX `reguser_state_AddressStateCities` (`addr_state` ASC) VISIBLE)
+  PRIMARY KEY (`statecity_recid`))
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8mb4
 COLLATE = utf8mb4_0900_ai_ci;
@@ -105,9 +98,7 @@ CREATE TABLE IF NOT EXISTS `contentproviderchanneldescriptions` (
   UNIQUE INDEX `uq_channel_recid_ContentProviderChannelDescriptions` (`channel_recid` ASC) VISIBLE,
   CONSTRAINT `fk_channel_recid_ContentProviderChannelDescriptions`
     FOREIGN KEY (`channel_recid`)
-    REFERENCES `contentproviderchannels` (`channel_recid`)
-    ON DELETE RESTRICT
-    ON UPDATE CASCADE)
+    REFERENCES `contentproviderchannels` (`channel_recid`))
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8mb4
 COLLATE = utf8mb4_0900_ai_ci;
@@ -165,14 +156,10 @@ CREATE TABLE IF NOT EXISTS `mediatypes` (
   INDEX `fk_medtype_image_recid_MediaTypes` (`medtype_image_recid` ASC) VISIBLE,
   CONSTRAINT `fk_medtype_image_recid_MediaTypes`
     FOREIGN KEY (`medtype_image_recid`)
-    REFERENCES `mediatypesimages` (`medtype_image_recid`)
-    ON DELETE RESTRICT
-    ON UPDATE CASCADE,
+    REFERENCES `mediatypesimages` (`medtype_image_recid`),
   CONSTRAINT `fk_medtype_player_recid_MediaTypes`
     FOREIGN KEY (`medtype_player_recid`)
-    REFERENCES `mediatypesplayers` (`medtype_player_recid`)
-    ON DELETE RESTRICT
-    ON UPDATE CASCADE)
+    REFERENCES `mediatypesplayers` (`medtype_player_recid`))
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8mb4
 COLLATE = utf8mb4_0900_ai_ci;
@@ -197,9 +184,7 @@ CREATE TABLE IF NOT EXISTS `mediavolumes` (
   INDEX `fk_medtype_code_MediaVolumes` (`medtype_code` ASC) VISIBLE,
   CONSTRAINT `fk_medtype_code_MediaVolumes`
     FOREIGN KEY (`medtype_code`)
-    REFERENCES `mediatypes` (`medtype_code`)
-    ON DELETE RESTRICT
-    ON UPDATE CASCADE)
+    REFERENCES `mediatypes` (`medtype_code`))
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8mb4
 COLLATE = utf8mb4_0900_ai_ci;
@@ -220,14 +205,10 @@ CREATE TABLE IF NOT EXISTS `contentproviderchannelmedia` (
   INDEX `fk_mediavl_recid_ContentProviderChannelMedia` (`mediavl_recid` ASC) VISIBLE,
   CONSTRAINT `fk_channel_recid_ContentProviderChannelMedia`
     FOREIGN KEY (`channel_recid`)
-    REFERENCES `contentproviderchannels` (`channel_recid`)
-    ON DELETE RESTRICT
-    ON UPDATE CASCADE,
+    REFERENCES `contentproviderchannels` (`channel_recid`),
   CONSTRAINT `fk_mediavl_recid_ContentProviderChannelMedia`
     FOREIGN KEY (`mediavl_recid`)
-    REFERENCES `mediavolumes` (`mediavl_recid`)
-    ON DELETE RESTRICT
-    ON UPDATE CASCADE)
+    REFERENCES `mediavolumes` (`mediavl_recid`))
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8mb4
 COLLATE = utf8mb4_0900_ai_ci;
@@ -247,9 +228,7 @@ CREATE TABLE IF NOT EXISTS `contentproviderchannelmediaviews` (
   UNIQUE INDEX `uq_channel_media_recid_ContentProviderChannelMediaViews` (`channel_media_recid` ASC) VISIBLE,
   CONSTRAINT `fk_channel_media_recid_ContentProviderChannelMediaViews`
     FOREIGN KEY (`channel_media_recid`)
-    REFERENCES `contentproviderchannelmedia` (`channel_media_recid`)
-    ON DELETE RESTRICT
-    ON UPDATE CASCADE)
+    REFERENCES `contentproviderchannelmedia` (`channel_media_recid`))
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8mb4
 COLLATE = utf8mb4_0900_ai_ci;
@@ -272,21 +251,6 @@ COLLATE = utf8mb4_0900_ai_ci;
 
 
 -- -----------------------------------------------------
--- Table `mediaaccesseventtypes`
--- -----------------------------------------------------
-DROP TABLE IF EXISTS `mediaaccesseventtypes` ;
-
-CREATE TABLE IF NOT EXISTS `mediaaccesseventtypes` (
-  `mediaevent_code` CHAR(3) NOT NULL,
-  `mediaevent_desc` VARCHAR(255) NOT NULL,
-  `record_timestamp` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
-  PRIMARY KEY (`mediaevent_code`))
-ENGINE = InnoDB
-DEFAULT CHARACTER SET = utf8mb4
-COLLATE = utf8mb4_0900_ai_ci;
-
-
--- -----------------------------------------------------
 -- Table `mediavolumeuseraccounts`
 -- -----------------------------------------------------
 DROP TABLE IF EXISTS `mediavolumeuseraccounts` ;
@@ -300,9 +264,7 @@ CREATE TABLE IF NOT EXISTS `mediavolumeuseraccounts` (
   UNIQUE INDEX `uq_mediavl_recid_MediaVolumeUserAccounts` (`mediavl_recid` ASC) VISIBLE,
   CONSTRAINT `fk_mediavl_recid_MediaVolumeUserAccounts`
     FOREIGN KEY (`mediavl_recid`)
-    REFERENCES `mediavolumes` (`mediavl_recid`)
-    ON DELETE RESTRICT
-    ON UPDATE CASCADE)
+    REFERENCES `mediavolumes` (`mediavl_recid`))
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8mb4
 COLLATE = utf8mb4_0900_ai_ci;
@@ -320,22 +282,13 @@ CREATE TABLE IF NOT EXISTS `mediaaccessevents` (
   `record_timestamp` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`media_accessevents_recid`),
   INDEX `fk_useracc_mediavl_recid_MediaAccessEvents` (`useracc_mediavl_recid` ASC) VISIBLE,
-  INDEX `fk_mediaevent_code_MediaAccessEvents` (`mediaevent_code` ASC) VISIBLE,
-  CONSTRAINT `fk_mediaevent_code_MediaAccessEvents`
-    FOREIGN KEY (`mediaevent_code`)
-    REFERENCES `mediaaccesseventcodes` (`mediaevent_code`)
-    ON DELETE RESTRICT
-    ON UPDATE CASCADE,
+  INDEX `fk_mediaevent_code_recid_MediaAccessEvents` (`mediaevent_code` ASC) VISIBLE,
   CONSTRAINT `fk_mediaevent_code_recid_MediaAccessEvents`
     FOREIGN KEY (`mediaevent_code`)
-    REFERENCES `mediaaccesseventtypes` (`mediaevent_code`)
-    ON DELETE RESTRICT
-    ON UPDATE CASCADE,
+    REFERENCES `mediaaccesseventcodes` (`mediaevent_code`),
   CONSTRAINT `fk_useracc_mediavl_recid_MediaAccessEvents`
     FOREIGN KEY (`useracc_mediavl_recid`)
-    REFERENCES `mediavolumeuseraccounts` (`useracc_mediavl_recid`)
-    ON DELETE RESTRICT
-    ON UPDATE CASCADE)
+    REFERENCES `mediavolumeuseraccounts` (`useracc_mediavl_recid`))
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8mb4
 COLLATE = utf8mb4_0900_ai_ci;
@@ -355,9 +308,7 @@ CREATE TABLE IF NOT EXISTS `mediauploadtransactionsdates` (
   UNIQUE INDEX `uq_useracc_mediavl_recid_MediaUploadTransactionsDate` (`useracc_mediavl_recid` ASC) VISIBLE,
   CONSTRAINT `fk_useracc_mediavl_recid_MediaUploadTransactionsDate`
     FOREIGN KEY (`useracc_mediavl_recid`)
-    REFERENCES `mediavolumeuseraccounts` (`useracc_mediavl_recid`)
-    ON DELETE RESTRICT
-    ON UPDATE CASCADE)
+    REFERENCES `mediavolumeuseraccounts` (`useracc_mediavl_recid`))
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8mb4
 COLLATE = utf8mb4_0900_ai_ci;
@@ -377,9 +328,7 @@ CREATE TABLE IF NOT EXISTS `mediauploadtransactionsevents` (
   INDEX `fk_useracc_mediavl_recid_MediaUploadTransactionsEvents` (`useracc_mediavl_recid` ASC) VISIBLE,
   CONSTRAINT `fk_useracc_mediavl_recid_MediaUploadTransactionsEvents`
     FOREIGN KEY (`useracc_mediavl_recid`)
-    REFERENCES `mediavolumeuseraccounts` (`useracc_mediavl_recid`)
-    ON DELETE RESTRICT
-    ON UPDATE CASCADE)
+    REFERENCES `mediavolumeuseraccounts` (`useracc_mediavl_recid`))
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8mb4
 COLLATE = utf8mb4_0900_ai_ci;
@@ -417,9 +366,7 @@ CREATE TABLE IF NOT EXISTS `mediavolumesystemdecimals` (
   INDEX `fk_media_vol_catcode_SystemDecimals` (`media_vol_catcode` ASC) VISIBLE,
   CONSTRAINT `fk_media_vol_catcode_SystemDecimals`
     FOREIGN KEY (`media_vol_catcode`)
-    REFERENCES `mediavolumesystemclasses` (`media_vol_catcode`)
-    ON DELETE RESTRICT
-    ON UPDATE CASCADE)
+    REFERENCES `mediavolumesystemclasses` (`media_vol_catcode`))
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8mb4
 COLLATE = utf8mb4_0900_ai_ci;
@@ -441,14 +388,10 @@ CREATE TABLE IF NOT EXISTS `mediavolumecatalogs` (
   INDEX `fk_media_sysdec_recid_MediaVolumeCatalog` (`media_sysdec_recid` ASC) VISIBLE,
   CONSTRAINT `fk_media_sysdec_recid_MediaVolumeCatalog`
     FOREIGN KEY (`media_sysdec_recid`)
-    REFERENCES `mediavolumesystemdecimals` (`media_sysdec_recid`)
-    ON DELETE RESTRICT
-    ON UPDATE CASCADE,
+    REFERENCES `mediavolumesystemdecimals` (`media_sysdec_recid`),
   CONSTRAINT `fk_mediavl_recid_MediaVolumeCatalogs`
     FOREIGN KEY (`mediavl_recid`)
-    REFERENCES `mediavolumes` (`mediavl_recid`)
-    ON DELETE RESTRICT
-    ON UPDATE CASCADE)
+    REFERENCES `mediavolumes` (`mediavl_recid`))
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8mb4
 COLLATE = utf8mb4_0900_ai_ci;
@@ -465,8 +408,8 @@ CREATE TABLE IF NOT EXISTS `users` (
   `reguser_emailaddress` VARCHAR(255) NOT NULL,
   `record_timestamp` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`basuser_recid`),
-  UNIQUE INDEX `uq_reguser_emailaddress_Users` (`reguser_emailaddress` ASC) VISIBLE,
-  UNIQUE INDEX `uq_reguser_username_Users` (`reguser_username` ASC) VISIBLE)
+  UNIQUE INDEX `uq_reguser_username_Users` (`reguser_username` ASC) VISIBLE,
+  UNIQUE INDEX `uq_reguser_emailaddress_Users` (`reguser_emailaddress` ASC) VISIBLE)
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8mb4
 COLLATE = utf8mb4_0900_ai_ci;
@@ -487,9 +430,7 @@ CREATE TABLE IF NOT EXISTS `registeredusers` (
   UNIQUE INDEX `uq_basuser_recid_RegisteredUsers` (`basuser_recid` ASC) VISIBLE,
   CONSTRAINT `fk_basuser_recid_RegisteredUsers`
     FOREIGN KEY (`basuser_recid`)
-    REFERENCES `users` (`basuser_recid`)
-    ON DELETE RESTRICT
-    ON UPDATE CASCADE)
+    REFERENCES `users` (`basuser_recid`))
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8mb4
 COLLATE = utf8mb4_0900_ai_ci;
@@ -510,14 +451,10 @@ CREATE TABLE IF NOT EXISTS `useraccounts` (
   INDEX `fk_acctype_code_UserAccounts` (`acctype_code` ASC) VISIBLE,
   CONSTRAINT `fk_acctype_code_UserAccounts`
     FOREIGN KEY (`acctype_code`)
-    REFERENCES `accounttypes` (`acctype_code`)
-    ON DELETE RESTRICT
-    ON UPDATE CASCADE,
+    REFERENCES `accounttypes` (`acctype_code`),
   CONSTRAINT `fk_reguser_recid_UserAccounts`
     FOREIGN KEY (`reguser_recid`)
-    REFERENCES `registeredusers` (`reguser_recid`)
-    ON DELETE RESTRICT
-    ON UPDATE CASCADE)
+    REFERENCES `registeredusers` (`reguser_recid`))
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8mb4
 COLLATE = utf8mb4_0900_ai_ci;
@@ -538,14 +475,10 @@ CREATE TABLE IF NOT EXISTS `mediavolumecheckouts` (
   INDEX `fk_channel_media_recid_MediaVolumeCheckOuts` (`channel_media_recid` ASC) VISIBLE,
   CONSTRAINT `fk_channel_media_recid_MediaVolumeCheckOuts`
     FOREIGN KEY (`channel_media_recid`)
-    REFERENCES `contentproviderchannelmedia` (`channel_media_recid`)
-    ON DELETE RESTRICT
-    ON UPDATE CASCADE,
+    REFERENCES `contentproviderchannelmedia` (`channel_media_recid`),
   CONSTRAINT `fk_useracc_recid_MediaVolumeCheckOuts`
     FOREIGN KEY (`useracc_recid`)
-    REFERENCES `useraccounts` (`useracc_recid`)
-    ON DELETE RESTRICT
-    ON UPDATE CASCADE)
+    REFERENCES `useraccounts` (`useracc_recid`))
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8mb4
 COLLATE = utf8mb4_0900_ai_ci;
@@ -565,9 +498,7 @@ CREATE TABLE IF NOT EXISTS `mediavolumecheckindates` (
   INDEX `fk_mchkout_recid_MediaVolumeCheckInDates` (`mchkout_recid` ASC) VISIBLE,
   CONSTRAINT `fk_mchkout_recid_MediaVolumeCheckInDates`
     FOREIGN KEY (`mchkout_recid`)
-    REFERENCES `mediavolumecheckouts` (`mchkout_recid`)
-    ON DELETE RESTRICT
-    ON UPDATE CASCADE)
+    REFERENCES `mediavolumecheckouts` (`mchkout_recid`))
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8mb4
 COLLATE = utf8mb4_0900_ai_ci;
@@ -587,9 +518,7 @@ CREATE TABLE IF NOT EXISTS `mediavolumecheckintotaldays` (
   INDEX `fk_mchekin_date_recid_MediaVolumeCheckInTotalDays` (`mchekin_date_recid` ASC) VISIBLE,
   CONSTRAINT `fk_mchekin_date_recid_MediaVolumeCheckInTotalDays`
     FOREIGN KEY (`mchekin_date_recid`)
-    REFERENCES `mediavolumecheckindates` (`mchekin_date_recid`)
-    ON DELETE RESTRICT
-    ON UPDATE CASCADE)
+    REFERENCES `mediavolumecheckindates` (`mchekin_date_recid`))
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8mb4
 COLLATE = utf8mb4_0900_ai_ci;
@@ -609,9 +538,7 @@ CREATE TABLE IF NOT EXISTS `mediavolumecheckoutdates` (
   UNIQUE INDEX `uq_mchkout_recid_MediaVolumeCheckOutDates` (`mchkout_recid` ASC) VISIBLE,
   CONSTRAINT `fk_mchkout_recid_MediaVolumeCheckOutDates`
     FOREIGN KEY (`mchkout_recid`)
-    REFERENCES `mediavolumecheckouts` (`mchkout_recid`)
-    ON DELETE RESTRICT
-    ON UPDATE CASCADE)
+    REFERENCES `mediavolumecheckouts` (`mchkout_recid`))
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8mb4
 COLLATE = utf8mb4_0900_ai_ci;
@@ -631,9 +558,7 @@ CREATE TABLE IF NOT EXISTS `mediavolumecheckoutnotifications` (
   INDEX `fk_mchkout_recid_MediaVolumeCheckOutNotifications` (`mchkout_recid` ASC) VISIBLE,
   CONSTRAINT `fk_mchkout_recid_MediaVolumeCheckOutNotifications`
     FOREIGN KEY (`mchkout_recid`)
-    REFERENCES `mediavolumecheckouts` (`mchkout_recid`)
-    ON DELETE RESTRICT
-    ON UPDATE CASCADE)
+    REFERENCES `mediavolumecheckouts` (`mchkout_recid`))
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8mb4
 COLLATE = utf8mb4_0900_ai_ci;
@@ -653,9 +578,7 @@ CREATE TABLE IF NOT EXISTS `mediavolumecheckoutnotificationsdates` (
   INDEX `fk_mediavol_checkout_notification_recid_NotificationsDates` (`mediavol_checkout_notification_recid` ASC) VISIBLE,
   CONSTRAINT `fk_mediavol_checkout_notification_recid_NotificationsDates`
     FOREIGN KEY (`mediavol_checkout_notification_recid`)
-    REFERENCES `mediavolumecheckoutnotifications` (`mediavol_checkout_notification_recid`)
-    ON DELETE RESTRICT
-    ON UPDATE CASCADE)
+    REFERENCES `mediavolumecheckoutnotifications` (`mediavol_checkout_notification_recid`))
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8mb4
 COLLATE = utf8mb4_0900_ai_ci;
@@ -675,9 +598,7 @@ CREATE TABLE IF NOT EXISTS `mediavolumerankings` (
   INDEX `fk_useracc_mediavl_recid_MediaVolumeRankings` (`useracc_mediavl_recid` ASC) VISIBLE,
   CONSTRAINT `fk_useracc_mediavl_recid_MediaVolumeRankings`
     FOREIGN KEY (`useracc_mediavl_recid`)
-    REFERENCES `mediavolumeuseraccounts` (`useracc_mediavl_recid`)
-    ON DELETE RESTRICT
-    ON UPDATE CASCADE)
+    REFERENCES `mediavolumeuseraccounts` (`useracc_mediavl_recid`))
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8mb4
 COLLATE = utf8mb4_0900_ai_ci;
@@ -697,9 +618,7 @@ CREATE TABLE IF NOT EXISTS `mediavolumerankingevents` (
   INDEX `fk_media_rank_recid_MediaVolumeRankingEvents` (`media_rank_recid` ASC) VISIBLE,
   CONSTRAINT `fk_media_rank_recid_MediaVolumeRankingEvents`
     FOREIGN KEY (`media_rank_recid`)
-    REFERENCES `mediavolumerankings` (`media_rank_recid`)
-    ON DELETE RESTRICT
-    ON UPDATE CASCADE)
+    REFERENCES `mediavolumerankings` (`media_rank_recid`))
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8mb4
 COLLATE = utf8mb4_0900_ai_ci;
@@ -719,9 +638,7 @@ CREATE TABLE IF NOT EXISTS `mediavolumereviews` (
   INDEX `fk_useracc_mediavl_recid_MediaVolumeReviews` (`useracc_mediavl_recid` ASC) VISIBLE,
   CONSTRAINT `fk_useracc_mediavl_recid_MediaVolumeReviews`
     FOREIGN KEY (`useracc_mediavl_recid`)
-    REFERENCES `mediavolumeuseraccounts` (`useracc_mediavl_recid`)
-    ON DELETE RESTRICT
-    ON UPDATE CASCADE)
+    REFERENCES `mediavolumeuseraccounts` (`useracc_mediavl_recid`))
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8mb4
 COLLATE = utf8mb4_0900_ai_ci;
@@ -761,14 +678,10 @@ CREATE TABLE IF NOT EXISTS `registereduseraddresses` (
   INDEX `fk_statecity_recid_RegisteredUserAddresses` (`statecity_recid` ASC) VISIBLE,
   CONSTRAINT `fk_reguser_recid_RegisteredUserAddresses`
     FOREIGN KEY (`reguser_recid`)
-    REFERENCES `registeredusers` (`reguser_recid`)
-    ON DELETE RESTRICT
-    ON UPDATE CASCADE,
+    REFERENCES `registeredusers` (`reguser_recid`),
   CONSTRAINT `fk_statecity_recid_RegisteredUserAddresses`
     FOREIGN KEY (`statecity_recid`)
-    REFERENCES `addressstatecities` (`statecity_recid`)
-    ON DELETE RESTRICT
-    ON UPDATE CASCADE)
+    REFERENCES `addressstatecities` (`statecity_recid`))
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8mb4
 COLLATE = utf8mb4_0900_ai_ci;
@@ -789,14 +702,10 @@ CREATE TABLE IF NOT EXISTS `useraccountsubscriptions` (
   INDEX `fk_channel_recid_UserAccountSubscriptions` (`channel_recid` ASC) VISIBLE,
   CONSTRAINT `fk_channel_recid_UserAccountSubscriptions`
     FOREIGN KEY (`channel_recid`)
-    REFERENCES `contentproviderchannels` (`channel_recid`)
-    ON DELETE RESTRICT
-    ON UPDATE CASCADE,
+    REFERENCES `contentproviderchannels` (`channel_recid`),
   CONSTRAINT `fk_useracc_recid_UserAccountSubscriptions`
     FOREIGN KEY (`useracc_recid`)
-    REFERENCES `useraccounts` (`useracc_recid`)
-    ON DELETE RESTRICT
-    ON UPDATE CASCADE)
+    REFERENCES `useraccounts` (`useracc_recid`))
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8mb4
 COLLATE = utf8mb4_0900_ai_ci;
@@ -816,9 +725,7 @@ CREATE TABLE IF NOT EXISTS `useraccountenablesubscriptions` (
   UNIQUE INDEX `uq_useracc_subr_recid_UserAccountEnableSubscriptions` (`useracc_subr_recid` ASC) VISIBLE,
   CONSTRAINT `fk_useracc_subr_recid_UserAccountEnableSubscriptions`
     FOREIGN KEY (`useracc_subr_recid`)
-    REFERENCES `useraccountsubscriptions` (`useracc_subr_recid`)
-    ON DELETE RESTRICT
-    ON UPDATE CASCADE)
+    REFERENCES `useraccountsubscriptions` (`useracc_subr_recid`))
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8mb4
 COLLATE = utf8mb4_0900_ai_ci;
@@ -839,9 +746,7 @@ CREATE TABLE IF NOT EXISTS `useraccountmessages` (
   INDEX `fk_useracc_recid_UserAccountMessages` (`useracc_recid` ASC) VISIBLE,
   CONSTRAINT `fk_useracc_recid_UserAccountMessages`
     FOREIGN KEY (`useracc_recid`)
-    REFERENCES `useraccounts` (`useracc_recid`)
-    ON DELETE RESTRICT
-    ON UPDATE CASCADE)
+    REFERENCES `useraccounts` (`useracc_recid`))
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8mb4
 COLLATE = utf8mb4_0900_ai_ci;
@@ -861,9 +766,7 @@ CREATE TABLE IF NOT EXISTS `useraccountmessageevents` (
   INDEX `fk_usracc_message_event_recid_UserAccountMessageEvents` (`usracc_message_recid` ASC) VISIBLE,
   CONSTRAINT `fk_usracc_message_event_recid_UserAccountMessageEvents`
     FOREIGN KEY (`usracc_message_recid`)
-    REFERENCES `useraccountmessages` (`usracc_message_recid`)
-    ON DELETE RESTRICT
-    ON UPDATE CASCADE)
+    REFERENCES `useraccountmessages` (`usracc_message_recid`))
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8mb4
 COLLATE = utf8mb4_0900_ai_ci;
@@ -880,7 +783,7 @@ CREATE TABLE IF NOT EXISTS `useraccountpaymentdefinitions` (
   `paymentdeftype_code` CHAR(4) NOT NULL,
   `creditcardnumber` CHAR(16) NOT NULL,
   `creditcardexpmonth` CHAR(2) NOT NULL,
-  `creditcardexpyear` CHAR(2) NOT NULL,
+  `creditcardexpyear` CHAR(4) NOT NULL,
   `creditcardcode` CHAR(3) NOT NULL,
   `record_timestamp` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`useracc_paymentdef_recid`),
@@ -889,14 +792,10 @@ CREATE TABLE IF NOT EXISTS `useraccountpaymentdefinitions` (
   INDEX `fk_paymentdeftype_code_UserAccountPaymentDefinitions` (`paymentdeftype_code` ASC) VISIBLE,
   CONSTRAINT `fk_paymentdeftype_code_UserAccountPaymentDefinitions`
     FOREIGN KEY (`paymentdeftype_code`)
-    REFERENCES `paymentdefinitiontypes` (`paymentdeftype_code`)
-    ON DELETE RESTRICT
-    ON UPDATE CASCADE,
+    REFERENCES `paymentdefinitiontypes` (`paymentdeftype_code`),
   CONSTRAINT `fk_useracc_recid_UserAccountPaymentDefinitions`
     FOREIGN KEY (`useracc_recid`)
-    REFERENCES `useraccounts` (`useracc_recid`)
-    ON DELETE RESTRICT
-    ON UPDATE CASCADE)
+    REFERENCES `useraccounts` (`useracc_recid`))
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8mb4
 COLLATE = utf8mb4_0900_ai_ci;
@@ -917,14 +816,10 @@ CREATE TABLE IF NOT EXISTS `useraccountpaymentdefinitionsubscriptions` (
   INDEX `fk_useracc_paymentdef_recid_PaymentDefinitionSubscriptions` (`useracc_paymentdef_recid` ASC) VISIBLE,
   CONSTRAINT `fk_useracc_paymentdef_recid_PaymentDefinitionSubscriptions`
     FOREIGN KEY (`useracc_paymentdef_recid`)
-    REFERENCES `useraccountpaymentdefinitions` (`useracc_paymentdef_recid`)
-    ON DELETE RESTRICT
-    ON UPDATE CASCADE,
+    REFERENCES `useraccountpaymentdefinitions` (`useracc_paymentdef_recid`),
   CONSTRAINT `fk_useracc_subr_recid_PaymentDefinitionSubscriptions`
     FOREIGN KEY (`useracc_subr_recid`)
-    REFERENCES `useraccountsubscriptions` (`useracc_subr_recid`)
-    ON DELETE RESTRICT
-    ON UPDATE CASCADE)
+    REFERENCES `useraccountsubscriptions` (`useracc_subr_recid`))
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8mb4
 COLLATE = utf8mb4_0900_ai_ci;
@@ -944,9 +839,7 @@ CREATE TABLE IF NOT EXISTS `useraccountpaymenttransactions` (
   INDEX `fk_useracc_paymentdef_subr_recid_AccountPaymentTransactions` (`useracc_paymentdef_subr_recid` ASC) VISIBLE,
   CONSTRAINT `fk_useracc_paymentdef_subr_recid_AccountPaymentTransactions`
     FOREIGN KEY (`useracc_paymentdef_subr_recid`)
-    REFERENCES `useraccountpaymentdefinitionsubscriptions` (`useracc_paymentdef_subr_recid`)
-    ON DELETE RESTRICT
-    ON UPDATE CASCADE)
+    REFERENCES `useraccountpaymentdefinitionsubscriptions` (`useracc_paymentdef_subr_recid`))
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8mb4
 COLLATE = utf8mb4_0900_ai_ci;
@@ -966,9 +859,7 @@ CREATE TABLE IF NOT EXISTS `useraccountpaymenttransactionconfirmations` (
   UNIQUE INDEX `uq_usracc_paytrans_recid_TransactionConfirmations` (`usracc_paytrans_recid` ASC) VISIBLE,
   CONSTRAINT `fk_usracc_paytrans_timestamp_recid_TransactionConfirmations`
     FOREIGN KEY (`usracc_paytrans_recid`)
-    REFERENCES `useraccountpaymenttransactions` (`usracc_paytrans_recid`)
-    ON DELETE RESTRICT
-    ON UPDATE CASCADE)
+    REFERENCES `useraccountpaymenttransactions` (`usracc_paytrans_recid`))
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8mb4
 COLLATE = utf8mb4_0900_ai_ci;
@@ -988,9 +879,7 @@ CREATE TABLE IF NOT EXISTS `useraccountpaymenttransactionsdates` (
   INDEX `fk_usracc_paytrans_recid_UserAccountPaymentTransactionsDates` (`usracc_paytrans_recid` ASC) VISIBLE,
   CONSTRAINT `fk_usracc_paytrans_recid_UserAccountPaymentTransactionsDates`
     FOREIGN KEY (`usracc_paytrans_recid`)
-    REFERENCES `useraccountpaymenttransactions` (`usracc_paytrans_recid`)
-    ON DELETE RESTRICT
-    ON UPDATE CASCADE)
+    REFERENCES `useraccountpaymenttransactions` (`usracc_paytrans_recid`))
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8mb4
 COLLATE = utf8mb4_0900_ai_ci;
@@ -1004,15 +893,13 @@ DROP TABLE IF EXISTS `userpasswords` ;
 CREATE TABLE IF NOT EXISTS `userpasswords` (
   `userpas_recid` INT UNSIGNED NOT NULL,
   `basuser_recid` INT UNSIGNED NOT NULL,
-  `userpas_password` CHAR(56) NOT NULL,
+  `userpas_password` CHAR(40) NOT NULL,
   `record_timestamp` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`userpas_recid`),
   UNIQUE INDEX `uq_basuser_recid_UserPasswords` (`basuser_recid` ASC) VISIBLE,
   CONSTRAINT `fk_basuser_recid_UserPasswords`
     FOREIGN KEY (`basuser_recid`)
-    REFERENCES `users` (`basuser_recid`)
-    ON DELETE RESTRICT
-    ON UPDATE CASCADE)
+    REFERENCES `users` (`basuser_recid`))
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8mb4
 COLLATE = utf8mb4_0900_ai_ci;
@@ -1034,9 +921,7 @@ CREATE TABLE IF NOT EXISTS `usersessions` (
   INDEX `fk_useracc_recid_UserSessions` (`useracc_recid` ASC) VISIBLE,
   CONSTRAINT `fk_useracc_recid_UserSessions`
     FOREIGN KEY (`useracc_recid`)
-    REFERENCES `useraccounts` (`useracc_recid`)
-    ON DELETE RESTRICT
-    ON UPDATE CASCADE)
+    REFERENCES `useraccounts` (`useracc_recid`))
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8mb4
 COLLATE = utf8mb4_0900_ai_ci;
@@ -1055,9 +940,7 @@ CREATE TABLE IF NOT EXISTS `usersessionlogins` (
   UNIQUE INDEX `uq_usrsession_recid_UserSessionLogins` (`usrsession_recid` ASC) VISIBLE,
   CONSTRAINT `fk_usrsession_recid_UserSessionLogins`
     FOREIGN KEY (`usrsession_recid`)
-    REFERENCES `usersessions` (`usrsession_recid`)
-    ON DELETE RESTRICT
-    ON UPDATE CASCADE)
+    REFERENCES `usersessions` (`usrsession_recid`))
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8mb4
 COLLATE = utf8mb4_0900_ai_ci;
@@ -1076,9 +959,7 @@ CREATE TABLE IF NOT EXISTS `usersessionlogouts` (
   UNIQUE INDEX `uq_usrsession_recid_UserSessionLogouts` (`usrsession_recid` ASC) VISIBLE,
   CONSTRAINT `fk_usrsession_recid_UserSessionLogouts`
     FOREIGN KEY (`usrsession_recid`)
-    REFERENCES `usersessions` (`usrsession_recid`)
-    ON DELETE RESTRICT
-    ON UPDATE CASCADE)
+    REFERENCES `usersessions` (`usrsession_recid`))
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8mb4
 COLLATE = utf8mb4_0900_ai_ci;

@@ -8,10 +8,8 @@ create table MediaLibrarySystem.UserAccounts
     constraint uq_reguser_recid_UserAccounts
         unique (reguser_recid),
     constraint fk_acctype_code_UserAccounts
-        foreign key (acctype_code) references MediaLibrarySystem.AccountTypes (acctype_code)
-            on update cascade,
+        foreign key (acctype_code) references MediaLibrarySystem.AccountTypes (acctype_code),
     constraint fk_reguser_recid_UserAccounts
         foreign key (reguser_recid) references MediaLibrarySystem.RegisteredUsers (reguser_recid)
-            on update cascade
 );
 

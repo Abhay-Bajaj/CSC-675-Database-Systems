@@ -9,10 +9,8 @@ create table MediaLibrarySystem.MediaVolumeCatalogs
     constraint uq_mediavl_recid_MediaVolumeCatalog
         unique (mediavl_recid),
     constraint fk_media_sysdec_recid_MediaVolumeCatalog
-        foreign key (media_sysdec_recid) references MediaLibrarySystem.MediaVolumeSystemDecimals (media_sysdec_recid)
-            on update cascade,
+        foreign key (media_sysdec_recid) references MediaLibrarySystem.MediaVolumeSystemDecimals (media_sysdec_recid),
     constraint fk_mediavl_recid_MediaVolumeCatalogs
         foreign key (mediavl_recid) references MediaLibrarySystem.MediaVolumes (mediavl_recid)
-            on update cascade
 );
 

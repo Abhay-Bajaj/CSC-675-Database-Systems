@@ -7,6 +7,5 @@ create table MediaLibrarySystem.MediaVolumeCheckOutNotificationsDates
     record_timestamp                         timestamp default current_timestamp() null,
     constraint fk_mediavol_checkout_notification_recid_NotificationsDates
         foreign key (mediavol_checkout_notification_recid) references MediaLibrarySystem.MediaVolumeCheckOutNotifications (mediavol_checkout_notification_recid)
-            on update cascade
 );
 

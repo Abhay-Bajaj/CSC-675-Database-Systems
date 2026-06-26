@@ -11,10 +11,8 @@ create table MediaLibrarySystem.RegisteredUserAddresses
     constraint uq_reguser_recid_RegisteredUserAddresses
         unique (reguser_recid),
     constraint fk_reguser_recid_RegisteredUserAddresses
-        foreign key (reguser_recid) references MediaLibrarySystem.RegisteredUsers (reguser_recid)
-            on update cascade,
+        foreign key (reguser_recid) references MediaLibrarySystem.RegisteredUsers (reguser_recid),
     constraint fk_statecity_recid_RegisteredUserAddresses
         foreign key (statecity_recid) references MediaLibrarySystem.AddressStateCities (statecity_recid)
-            on update cascade
 );
 

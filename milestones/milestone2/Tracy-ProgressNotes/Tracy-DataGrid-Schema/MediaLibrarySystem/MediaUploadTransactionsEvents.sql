@@ -7,6 +7,5 @@ create table MediaLibrarySystem.MediaUploadTransactionsEvents
     record_timestamp             timestamp default current_timestamp() null,
     constraint fk_useracc_mediavl_recid_MediaUploadTransactionsEvents
         foreign key (useracc_mediavl_recid) references MediaLibrarySystem.MediaVolumeUserAccounts (useracc_mediavl_recid)
-            on update cascade
 );
 

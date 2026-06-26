@@ -9,10 +9,8 @@ create table MediaLibrarySystem.MediaTypes
     constraint uq_mediatype_MediaTypes
         unique (mediatype),
     constraint fk_medtype_image_recid_MediaTypes
-        foreign key (medtype_image_recid) references MediaLibrarySystem.MediaTypesImages (medtype_image_recid)
-            on update cascade,
+        foreign key (medtype_image_recid) references MediaLibrarySystem.MediaTypesImages (medtype_image_recid),
     constraint fk_medtype_player_recid_MediaTypes
         foreign key (medtype_player_recid) references MediaLibrarySystem.MediaTypesPlayers (medtype_player_recid)
-            on update cascade
 );
 

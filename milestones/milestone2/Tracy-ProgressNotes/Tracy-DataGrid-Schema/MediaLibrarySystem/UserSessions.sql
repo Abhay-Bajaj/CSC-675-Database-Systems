@@ -10,6 +10,5 @@ create table MediaLibrarySystem.UserSessions
         unique (sessionkey),
     constraint fk_useracc_recid_UserSessions
         foreign key (useracc_recid) references MediaLibrarySystem.UserAccounts (useracc_recid)
-            on update cascade
 );
 

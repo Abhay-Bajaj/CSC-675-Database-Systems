@@ -10,6 +10,5 @@ create table MediaLibrarySystem.RegisteredUsers
         unique (basuser_recid),
     constraint fk_basuser_recid_RegisteredUsers
         foreign key (basuser_recid) references MediaLibrarySystem.Users (basuser_recid)
-            on update cascade
 );
 

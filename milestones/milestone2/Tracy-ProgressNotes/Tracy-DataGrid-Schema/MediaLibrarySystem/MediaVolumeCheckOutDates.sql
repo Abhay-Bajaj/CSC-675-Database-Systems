@@ -9,6 +9,5 @@ create table MediaLibrarySystem.MediaVolumeCheckOutDates
         unique (mchkout_recid),
     constraint fk_mchkout_recid_MediaVolumeCheckOutDates
         foreign key (mchkout_recid) references MediaLibrarySystem.MediaVolumeCheckOuts (mchkout_recid)
-            on update cascade
 );
 

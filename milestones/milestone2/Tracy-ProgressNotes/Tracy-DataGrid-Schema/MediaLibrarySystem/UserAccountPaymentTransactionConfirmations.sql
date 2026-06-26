@@ -9,6 +9,5 @@ create table MediaLibrarySystem.UserAccountPaymentTransactionConfirmations
         unique (usracc_paytrans_recid),
     constraint fk_usracc_paytrans_timestamp_recid_TransactionConfirmations
         foreign key (usracc_paytrans_recid) references MediaLibrarySystem.UserAccountPaymentTransactions (usracc_paytrans_recid)
-            on update cascade
 );
 

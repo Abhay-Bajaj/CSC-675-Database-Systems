@@ -8,6 +8,5 @@ create table MediaLibrarySystem.MediaVolumeSystemDecimals
     record_timestamp   timestamp default current_timestamp() null,
     constraint fk_media_vol_catcode_SystemDecimals
         foreign key (media_vol_catcode) references MediaLibrarySystem.MediaVolumeSystemClasses (media_vol_catcode)
-            on update cascade
 );
 

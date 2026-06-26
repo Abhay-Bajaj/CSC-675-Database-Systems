@@ -4,8 +4,6 @@ create table MediaLibrarySystem.AddressStateCities
         primary key,
     addr_state       char(2)                               not null,
     addr_city        varchar(255)                          not null,
-    record_timestamp timestamp default current_timestamp() null,
-    constraint reguser_state_AddressStateCities
-        unique (addr_state)
+    record_timestamp timestamp default current_timestamp() null
 );
 

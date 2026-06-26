@@ -9,6 +9,5 @@ create table MediaLibrarySystem.MediaVolumeUserAccounts
         unique (mediavl_recid),
     constraint fk_mediavl_recid_MediaVolumeUserAccounts
         foreign key (mediavl_recid) references MediaLibrarySystem.MediaVolumes (mediavl_recid)
-            on update cascade
 );
 

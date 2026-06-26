@@ -9,6 +9,5 @@ create table MediaLibrarySystem.ContentProviderChannelMediaViews
         unique (channel_media_recid),
     constraint fk_channel_media_recid_ContentProviderChannelMediaViews
         foreign key (channel_media_recid) references MediaLibrarySystem.ContentProviderChannelMedia (channel_media_recid)
-            on update cascade
 );
 

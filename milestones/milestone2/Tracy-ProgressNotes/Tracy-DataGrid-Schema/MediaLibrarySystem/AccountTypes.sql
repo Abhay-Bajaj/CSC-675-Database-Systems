@@ -9,6 +9,5 @@ create table MediaLibrarySystem.AccountTypes
         unique (typedesc),
     constraint fk_acctype_perm_code_AccountTypes
         foreign key (acctype_perm_code) references MediaLibrarySystem.AccountTypePermissions (acctype_perm_code)
-            on update cascade
 );
 

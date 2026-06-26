@@ -7,6 +7,5 @@ create table MediaLibrarySystem.MediaVolumeRankingEvents
     record_timestamp       timestamp default current_timestamp() null,
     constraint fk_media_rank_recid_MediaVolumeRankingEvents
         foreign key (media_rank_recid) references MediaLibrarySystem.MediaVolumeRankings (media_rank_recid)
-            on update cascade
 );
 

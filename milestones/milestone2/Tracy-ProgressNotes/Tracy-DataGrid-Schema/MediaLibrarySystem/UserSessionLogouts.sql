@@ -8,6 +8,5 @@ create table MediaLibrarySystem.UserSessionLogouts
         unique (usrsession_recid),
     constraint fk_usrsession_recid_UserSessionLogouts
         foreign key (usrsession_recid) references MediaLibrarySystem.UserSessions (usrsession_recid)
-            on update cascade
 );
 
