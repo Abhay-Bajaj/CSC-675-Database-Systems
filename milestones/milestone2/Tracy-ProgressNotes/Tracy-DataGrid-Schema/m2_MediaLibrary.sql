@@ -329,6 +329,7 @@ create table MediaLibrarySystem.PaymentDefinitionTypesTimeStamp
 );
 */
 
+-- 2NF
 -- [X] inserts, m2_MediaLibrary_Inserts.sql
 create table MediaLibrarySystem.UserAccountPaymentDefinitions
 (
@@ -644,6 +645,7 @@ create table MediaLibrarySystem.MediaVolumeSystemClassesTimeStamp
 );
  */
 
+-- 2NF
 -- [X] inserts, m2_MediaLibrary_Inserts.sql
 create table MediaLibrarySystem.MediaVolumeSystemDecimals
 (

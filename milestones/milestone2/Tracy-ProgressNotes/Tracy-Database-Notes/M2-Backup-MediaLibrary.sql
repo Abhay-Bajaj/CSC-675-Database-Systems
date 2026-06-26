@@ -250,6 +250,7 @@ create table MediaLibrarySystem.PaymentDefinitionTypesTimeStamp
     constraint uq_paymentdeftype_code_PaymentDefinitionTypesTimeStamp unique (paymentdeftype_code)
 );
 
+-- 2NF
 create table MediaLibrarySystem.UserAccountPaymentDefinitions
 (
     useracc_paymentdef_recid int auto_increment
