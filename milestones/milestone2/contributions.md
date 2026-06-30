@@ -67,3 +67,6 @@ Responsibilities:
 * Create sample inserts.  
 * Verify all MediaVolumes foreign key relationships.
 
+
+Tracy Brown – normalized the database code to produce an intial MySQL Workbench diagram for draft forward engineering. Initial draft forward engineering is to produce a schema.sql. Added inserts for testing and debugging database code. Designed initial database SQL for foreign keys debugging
+
