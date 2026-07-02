@@ -1,0 +1,28 @@
+
+-- lecture 6/23/2026
+-- (*) you have to follow the normalization not the EED diagram
+
+To-Do:
+(*) update foreign key names in tables
+
+(*) update columns and names where possible (normalization??)
+    --> from erd document and specification in milestone 1
+
+(*) tables need to be plural
+(*) update address table - street number
+
+-- Forward engineering
+(*) GENERATE DROP Statements
+(*) GENERATE DROP SCHEMA
+(*) OMIT SCHEMA QUALIFIER in OBJECT NAMES
+
+-- section (forward engineer sql):
+-- ------------------
+-- Schema mydb
+-- ------------------
+DROP SCHEMA IF EXISTS DroneDeliverDB;
+CREATE DATABASE DroneDeliverDB;
+USE DroneDeliverDB;
+
+bottom of sql, run file from there
+
