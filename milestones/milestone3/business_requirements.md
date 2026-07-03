@@ -1,30 +1,12 @@
 **Milestone #3** 
 **Business Requirements**
---> Due July 14th
+--> [X] Business Requirements due July 7th
+--> [ ] Implementation due July 14th
 
---> CSC 675 Database Systems
---> Tracy S Brown
-
+--> **Tracy S Brown**
+--> **CSC 675 Database Systems**
 
 -----------------------------------------------------------------------------------------------------
-This file must contain at least 15 business requirements that:
-
-Each business requirement must include:
-
-- **Owner**: The team member responsible for this requirement  
-- **Purpose**: What problem does this requirement solve?  
-- **Description**: What must the system guarantee, support, or prevent?  
-- **Rules**: Describe all the rules that will be implemented to complete this requirement
-- **Schema Reference**: Specific tables, attributes, or relationships involved  
-- **Database Role**: What part of this requirement should be enforced by the database?  
-- **Enforcement Type**: Triggers, procedures, functions, views, events, or not enforced in database  
-- **Challenges**: Why is this requirement non-trivial?  
-- **Assumptions**: Any constraints or assumptions being made  
-- **Planned Approach**: High-level description of how it will be implemented (no SQL yet)  
-- **Counterexample**: An example of data or behavior that would violate this requirement  
------------------------------------------------------------------------------------------------------
-
-
 
 **Business Requirements #1** – Listing all password lengths from registered users that have password hashes greater than 40 characters.
 
@@ -165,7 +147,7 @@ Detecting overlapping decimal sub-categories on the same media volume system cat
 
 -----------------------------------------------------------------------------------------------------
 
-**Business Requirements #4** – Password lengths from registered users have to be 40 characters in lenth as a function of a one-way hash method for producing 40 character password hashes.
+**Business Requirements #4** – Password lengths from registered users have to be 40 characters in length as a function of a one-way hash method for producing 40 character password hashes.
 
 **Owner:** Tracy Steven Brown (CSC 675 Database Systems)
 
@@ -194,7 +176,33 @@ Passwords are designed around a specific hashing function. The challenge is to e
 - Password hashes are less than or greater than 40 characters when a hashing method is used that is not the designed hashing method or function.
 
 **Planned Approach:**
-- A stored procedure will list calculated the length of a password hash.
+- A stored procedure will validate the length of a password hash.
 
 **Counterexample:**
 - a password that is attempted to be stored in the database tht has a character hash length greater or less than 40 characters. 
+
+
+
+
+
+
+-----------------------------------------------------------------------------------------------------
+ Reference Notes
+-----------------------------------------------------------------------------------------------------
+
+This file must contain at least 15 business requirements that:
+
+Each business requirement must include:
+
+- **Owner**: The team member responsible for this requirement  
+- **Purpose**: What problem does this requirement solve?  
+- **Description**: What must the system guarantee, support, or prevent?  
+- **Rules**: Describe all the rules that will be implemented to complete this requirement
+- **Schema Reference**: Specific tables, attributes, or relationships involved  
+- **Database Role**: What part of this requirement should be enforced by the database?  
+- **Enforcement Type**: Triggers, procedures, functions, views, events, or not enforced in database  
+- **Challenges**: Why is this requirement non-trivial?  
+- **Assumptions**: Any constraints or assumptions being made  
+- **Planned Approach**: High-level description of how it will be implemented (no SQL yet)  
+- **Counterexample**: An example of data or behavior that would violate this requirement  
+-----------------------------------------------------------------------------------------------------
