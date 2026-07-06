@@ -11,6 +11,13 @@ Entities:
 * MediaVolumeSystemClasses  
 * MediaVolumeSystemDecimals  
 
+Business Requirements:
+
+* Business Requirements #1 – Listing all password lengths from registered users that have password hashes greater than 40 characters.
+* Business Requirements #2 – Prevent registered users from creating user accounts with multiple account types.
+* Business Requirements #3 – Decimal sub-category decimal values and topics need to be unique within a media volume system catalog class.
+* Business Requirements #4 – Password lengths from registered users have to be 40 characters in length as a function of a one-way hash method for producing 40 character password hashes.
+
 Responsibilities:
 
 * A stored procedure to list calculated password hashes.
