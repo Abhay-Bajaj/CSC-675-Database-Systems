@@ -46,14 +46,6 @@ Detecting password hashes that are greater than 40 characters is non-trivial bec
 - a query of password hash lengths that are within or below character lengths of 40. For example, a password has of 25 characters as being below the 40. 
 
 
-SQL Notes:
-
-SELECT 
-	registered_user_id		AS 'Id', 
-	LENGTH(password_hash)	AS 'Password Length'
-FROM RegisteredUser
-WHERE LENGTH(password_hash) > ‘40’;
-
 -----------------------------------------------------------------------------------------------------
 
 **Business Requirements #2** – Prevent registered users from creating user accounts with multiple account types.
