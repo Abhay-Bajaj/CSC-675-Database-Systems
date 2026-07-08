@@ -66,12 +66,12 @@ To prevent a registered user from trying and inputting multiple user accounts to
 
 **Schema Reference:**
 - `RegisteredUsers(registered_user_id)`
-- `UserAccount(user_account_id, FK_USERACCOUNT_REGISTERED_USER_ID, FK_USERACCOUNTS_ACCOUNT_TYPE_ID)`
+- `UserAccounts(user_account_id, FK_USERACCOUNT_REGISTERED_USER_ID, FK_USERACCOUNTS_ACCOUNT_TYPE_ID)`
 - `AccountTypes(account_type_id, permission_description)`
 
 - Relationship:
 (1)	`RegisteredUsers.registered_user_id` → `UserAccount. FK_USERACCOUNT_REGISTERED_USER_ID`
-(2)	`UserAccount.FK_USERACCOUNTS_ACCOUNT_TYPE_ID` →  `AccountTypes. account_type_id`
+(2)	`UserAccounts.FK_USERACCOUNTS_ACCOUNT_TYPE_ID` →  `AccountTypes. account_type_id`
 
 
 **Database Role:**
