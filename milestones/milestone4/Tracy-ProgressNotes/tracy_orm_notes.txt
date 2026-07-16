@@ -1,0 +1,19 @@
+Class Structure:
+
+(*) Model Registration
+--> ModelMeta (metaclass) + ModelRegistry
+
+(*) Table metadata access
+--> TableMetadata/Column
+
+(*) Insert/Update/Delete/Retrieval SQL
+--> QueryBuilder
+
+(*) Object peristence (orchestration)
+--> Session (unit of work)
+
+(*) Identity tracking
+--> IdentityMap
+
+User-facing model definition
+--> Model (base class)

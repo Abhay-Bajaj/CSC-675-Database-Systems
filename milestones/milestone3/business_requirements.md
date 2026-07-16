@@ -168,10 +168,10 @@ Passwords are designed around a specific hashing function. The challenge is to e
 - Password hashes are less than or greater than 40 characters when a hashing method is used that is not the designed hashing method or function.
 
 **Planned Approach:**
-- A stored procedure will validate the length of a password hash.
+- A trigger and stored procedure will validate the length of a password hash.
 
 **Counterexample:**
-- a password that is attempted to be stored in the database tht has a character hash length greater or less than 40 characters. 
+- a password that is attempted to be stored in the database has a character hash length greater or less than 40 characters. 
 
 
 
