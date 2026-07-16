@@ -3,7 +3,7 @@
 
 ---
 
-# Milestone 3 Contributions
+# Milestone 2 Contributions
 
 ## Aniket Soni (Team Lead)
 
@@ -93,15 +93,16 @@
 - Automatically expire inactive user sessions.
 
 **Responsibilities:**
-- Created and documented three Milestone 3 business requirements.
-- Implemented SQL logic using triggers, a view, and a stored procedure.
-- Connected the logic to RegisteredUsers, UserAccounts, and UserSessions.
+- Created and documented three approved Milestone 3 business requirements.
+- Implemented Requirement 1 using a stored procedure and trigger to prevent duplicate usernames.
+- Implemented Requirement 2 using a stored procedure and trigger to restrict each registered user to one user account.
+- Implemented Requirement 3 using a view and stored procedure to identify and expire old user sessions.
+- Connected the implementation to RegisteredUsers, UserAccounts, and UserSessions.
 - Tested duplicate username prevention.
 - Tested one-account-per-registered-user prevention.
 - Tested expired session logic.
-- Reviewed team member business requirements for consistency.
-- Helped merge approved SQL into the final business_requirements.sql.
-- Prepared final Milestone 3 files.
+- Prepared explanation and justification for m3.pdf.
+- Reviewed teammate contributions and helped organize the final Milestone 3 submission.
 
 ## Abhay Bajaj
 
@@ -109,19 +110,22 @@
 - Ensure only one default payment method exists per user account.
 - Prevent media access events from being created for non-existent media volumes.
 - Automatically record payment transaction timestamps when a transaction is created.
+- Automatically record media upload transactions.
 
 **Responsibilities:**
-- Created and documented three Milestone 3 business requirements.
-- Implemented SQL logic for assigned requirements.
-- Tested SQL implementation.
-- Wrote justification for assigned requirements.
+- Implemented Requirement 1: Ensure only one default payment method exists per user account.
+- Implemented Requirement 2: Prevent media access events from being created for non-existent media volumes.
+- Implemented Requirement 3: Automatically record payment transaction timestamps when a transaction is created.
+- Implemented Requirement 4: Automatically record media upload transactions.
+- Helped format the Milestone 3 document.
+- Prepared explanations for assigned business requirements.
 
 ## Jared Fanning
 
 **Business Requirements:**
-- Prevent duplicate subscriptions to the same content provider channel.
-- Prevent users from checking out unavailable media volumes.
-- Automatically generate checkout notifications before the due date.
+- Prevent duplicate active checkouts of the same media volume.
+- Automatically flag overdue checkouts and notify the user.
+- Enforce valid reviews per user for media volumes.
 
 **Responsibilities:**
 - Created and documented three Milestone 3 business requirements.
@@ -132,25 +136,27 @@
 ## Kashif Zada
 
 **Business Requirements:**
-- Prevent duplicate media uploads with the same title by the same user.
-- Require every uploaded media volume to have a valid media type and classification.
-- Automatically assign uploaded media to the correct decimal classification.
+- Prevent duplicate media uploads from the same user.
+- Require a valid media type and decimal classification before saving a media volume.
+- Automatically assign a default decimal classification during media upload.
 
 **Responsibilities:**
-- Created and documented three Milestone 3 business requirements.
-- Implemented SQL logic for assigned requirements.
-- Tested SQL implementation.
-- Wrote justification for assigned requirements.
+- Implemented Requirement 9: Prevent duplicate media uploads from the same user.
+- Implemented Requirement 10: Require a valid media type and decimal classification before saving a media volume.
+- Implemented Requirement 11: Automatically assign a default decimal classification during media upload.
+- Connected assigned requirements to MediaVolumes, MediaType, and MediaVolumeSystemDecimals.
+- Prepared explanations for assigned business requirements.
 
 ## Tracy Brown
 
 **Business Requirements:**
-- Prevent users from submitting multiple reviews for the same media volume.
-- Prevent duplicate rankings for the same media volume by the same user.
-- Automatically mark checkout notifications as sent after delivery.
+- List password lengths from registered users that have password hashes greater than 40 characters.
+- Prevent registered users from creating user accounts with multiple account types.
+- Require decimal sub-category values and topics to be unique within a media volume system catalog class.
+- Require password hashes from registered users to be exactly 40 characters in length.
 
 **Responsibilities:**
-- Created and documented three Milestone 3 business requirements.
+- Created and documented four Milestone 3 business requirements.
 - Implemented SQL logic for assigned requirements.
 - Tested SQL implementation.
 - Wrote justification for assigned requirements.
