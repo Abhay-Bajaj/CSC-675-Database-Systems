@@ -41,7 +41,7 @@ class Integer:
 
     # TODO: Implement a method to get the SQL representation of the integer type (e.g., "INTEGER", "TINYINT", ...)
     def to_sql(self):
-        self.length is not None:
+        if self.length is not None:
             return f"{self.type}({self.length})"
         return self.type
 
