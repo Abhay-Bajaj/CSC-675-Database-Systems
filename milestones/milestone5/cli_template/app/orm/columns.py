@@ -36,6 +36,7 @@
 #   The ORM will use these `Column` instances to define the table schema and generate the
 #   corresponding SQL for table creation, validation, and foreign key enforcement.
 
+from app.orm.datatypes import Integer, String, Float, Boolean, Date, Blob
 
 class Column:
     def __init__(self, column_type, primary_key=False, nullable=True, unique=False, foreign_key=None, default=True, on_delete=None, on_update=None, auto_increment=False):
@@ -51,11 +52,19 @@ class Column:
 
     # TODO: Implement a method to return the SQL representation of the column (e.g., "VARCHAR(255) NOT NULL")
     def to_sql(self):
-        pass
+        self.validate_type()
+        sql = self.type.to_sql()
+        constraints = self.get_constraints()
+        if constraints != "":
+            sql = sql + " " + constraints
+        return sql
 
     # TODO: Implement a method to validate if the column's type is valid (e.g., check against allowed types like INT, VARCHAR, etc.)
     def validate_type(self):
-        pass
+        allowed = (Integer, String, Float, Boolean, Date, Blob)
+        if not isinstance(self.type, allowed):
+            raise TypeError("Column type must come from datatypes.py")
+        return True
 
     # TODO: Implement a method to check if the column is part of a primary key.
     def is_primary_key(self):
@@ -65,12 +74,34 @@ class Column:
 
     # TODO: Implement a method to return a dictionary representation of the column (e.g., {"type": "VARCHAR", "nullable": True, ...})
     def to_dict(self):
-        pass
+        return {
+            "type": self.type.to_sql(),
+            "primary_key": self.primary_key,
+            "nullable": self.nullable,
+            "unique": self.unique,
+            "foreign_key": self.foreign_key,
+            "default": self.default,
+            "auto_increment": self.auto_increment,
+        }
 
     # TODO: Implement a method to generate the column's constraints as a string (e.g., "NOT NULL", "UNIQUE", "REFERENCES TableName(column_name)")
     def get_constraints(self):
-        pass
+        parts = []
+        if not self.nullable:
+            parts.append("NOT NULL")
+        if self.auto_increment:
+            parts.append("AUTO_INCREMENT")
+        if self.unique:
+            parts.append("UNIQUE")
+        if self.default is not None:
+            if isinstance(self.default, str):
+                parts.append("DEFAULT '" + self.default + "'")
+            else:
+                parts.append("DEFAULT " + str(self.default))
+        return " ".join(parts)
 
     # TODO: Implement a method to check if the column has a foreign key constraint.
     def is_foreign_key(self):
-        pass
+        if self.foreign_key is not None:
+            return True
+        return False
