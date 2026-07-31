@@ -38,8 +38,20 @@
 
 from app.orm.datatypes import Integer, String, Float, Boolean, Date, Blob
 
+
 class Column:
-    def __init__(self, column_type, primary_key=False, nullable=True, unique=False, foreign_key=None, default=True, on_delete=None, on_update=None, auto_increment=False):
+    def __init__(
+        self,
+        column_type,
+        primary_key=False,
+        nullable=True,
+        unique=False,
+        foreign_key=None,
+        default=None,
+        on_delete=None,
+        on_update=None,
+        auto_increment=False
+    ):
         self.type = column_type
         self.primary_key = primary_key
         self.nullable = nullable
@@ -50,29 +62,31 @@ class Column:
         self.default = default
         self.auto_increment = auto_increment
 
-    # TODO: Implement a method to return the SQL representation of the column (e.g., "VARCHAR(255) NOT NULL")
+    # Return the SQL representation of the column
     def to_sql(self):
         self.validate_type()
         sql = self.type.to_sql()
         constraints = self.get_constraints()
+
         if constraints != "":
-            sql = sql + " " + constraints
+            sql += " " + constraints
+
         return sql
 
-    # TODO: Implement a method to validate if the column's type is valid (e.g., check against allowed types like INT, VARCHAR, etc.)
+    # Validate datatype
     def validate_type(self):
         allowed = (Integer, String, Float, Boolean, Date, Blob)
+
         if not isinstance(self.type, allowed):
             raise TypeError("Column type must come from datatypes.py")
+
         return True
 
-    # TODO: Implement a method to check if the column is part of a primary key.
+    # Check if column is primary key
     def is_primary_key(self):
-        if self.primary_key:
-            return True
-        return False
+        return self.primary_key
 
-    # TODO: Implement a method to return a dictionary representation of the column (e.g., {"type": "VARCHAR", "nullable": True, ...})
+    # Dictionary representation
     def to_dict(self):
         return {
             "type": self.type.to_sql(),
@@ -84,24 +98,45 @@ class Column:
             "auto_increment": self.auto_increment,
         }
 
-    # TODO: Implement a method to generate the column's constraints as a string (e.g., "NOT NULL", "UNIQUE", "REFERENCES TableName(column_name)")
+    # Build column constraints
     def get_constraints(self):
         parts = []
+
         if not self.nullable:
             parts.append("NOT NULL")
+
         if self.auto_increment:
             parts.append("AUTO_INCREMENT")
+
         if self.unique:
             parts.append("UNIQUE")
+
         if self.default is not None:
             if isinstance(self.default, str):
-                parts.append("DEFAULT '" + self.default + "'")
+                parts.append(f"DEFAULT '{self.default}'")
             else:
-                parts.append("DEFAULT " + str(self.default))
+                parts.append(f"DEFAULT {self.default}")
+
         return " ".join(parts)
 
-    # TODO: Implement a method to check if the column has a foreign key constraint.
+    # Generate FOREIGN KEY SQL
+    def foreign_key_sql(self, column_name):
+        if self.foreign_key is None:
+            return ""
+
+        sql = (
+            f"FOREIGN KEY ({column_name}) "
+            f"REFERENCES {self.foreign_key}"
+        )
+
+        if self.on_delete is not None:
+            sql += f" ON DELETE {self.on_delete}"
+
+        if self.on_update is not None:
+            sql += f" ON UPDATE {self.on_update}"
+
+        return sql
+
+    # Check if column has a foreign key
     def is_foreign_key(self):
-        if self.foreign_key is not None:
-            return True
-        return False
+        return self.foreign_key is not None
