@@ -28,9 +28,14 @@
 #
 # The `Base` class is meant to be subclassed, and any model that extends `Base` will automatically
 # inherit the methods for database interaction.
-from .connection import MySQL
-from .columns import Column
+from weakref import WeakValueDictionary
+
+from connection import MySQL
+from columns import Column
+
+
 class Base:
+
     def __init__(self, **kwargs):
         """Initialize model instance with attributes."""
         for key, value in kwargs.items():
@@ -43,6 +48,7 @@ class Base:
             - Ensure connection and cursor management is handled properly (open and close as needed).
         """
         pass
+
     def _insert(self):
         """Insert the current instance into the database.
         TODO:
@@ -52,6 +58,7 @@ class Base:
             - Commit the transaction if successful; rollback if there's an error.
         """
         pass
+
     def _update(self):
         """Update the current instance in the database.
         TODO:
@@ -61,12 +68,15 @@ class Base:
             - Commit the transaction if successful; rollback if there's an error.
         """
         pass
+
     @classmethod
     def execute_query(cls, query, values, transaction='read', write_many=False):
         pass
+
     @classmethod
     def get(cls, id):
         pass
+
     @classmethod
     def delete(cls, id):
         """Delete a record from the database by its ID.
@@ -77,6 +87,7 @@ class Base:
             - Commit the transaction if successful; rollback if there's an error.
         """
         pass
+
     @classmethod
     def all(cls):
         """Retrieve all records of this model from the database.
@@ -87,6 +98,7 @@ class Base:
             - Return the results as instances of the model.
         """
         pass
+
     @classmethod
     def query(cls, **filters):
         """Query records based on filters.
@@ -97,6 +109,7 @@ class Base:
             - Return the results as instances of the model.
         """
         pass
+
     @classmethod
     def create(cls):
         """Create a table for an existing schema.
@@ -107,6 +120,7 @@ class Base:
             - Commit the transaction if successful; rollback if there's an error.
         """
         pass
+
     @classmethod
     def to_sql(cls):
         """Generate the schema for the model in the database.
@@ -117,6 +131,7 @@ class Base:
             - Commit the transaction if successful; rollback if there's an error.
         """
         pass
+
     @classmethod
     def join(cls, models):
         """Join multiple models to organize your data.
@@ -128,6 +143,7 @@ class Base:
             - Return the joined results.
         """
         pass
+
     @classmethod
     def where(cls, **conditions):
         """Add WHERE conditions to a query.
@@ -137,6 +153,7 @@ class Base:
             - Return the generated WHERE condition string.
         """
         pass
+
     @classmethod
     def having(cls, **conditions):
         """Add HAVING conditions to a query.
@@ -146,6 +163,7 @@ class Base:
             - Return the generated HAVING condition string.
         """
         pass
+
     @classmethod
     def group_by(cls, *columns):
         """Add GROUP BY clauses to a query.
@@ -153,19 +171,25 @@ class Base:
             - This method should help in adding GROUP BY clauses to any SELECT query.
             - Construct the GROUP BY clause dynamically based on the provided columns (e.g., `GROUP BY column1, column2`).
             - Return the generated GROUP BY condition string.
-      """
+        """
         pass
+
     @classmethod
     def table_descriptor(cls):
         pass
+
     # Remove this
     @classmethod
     def columns(cls):
         pass
+
     # Remove this
     @classmethod
     def primary_key(cls):
-        pass
+        for name, col in cls.columns():
+            if col.is_primary_key():
+                return name
+        return None
 
 
 

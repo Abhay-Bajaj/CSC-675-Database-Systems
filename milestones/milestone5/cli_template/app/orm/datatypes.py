@@ -35,11 +35,15 @@ class Integer:
 
     # TODO: Implement a method to validate if the integer type is within valid ranges (e.g., for different database systems)
     def validate(self):
-        pass
+        valid_types = ["INTEGER", "TINYINT", "SMALLINT", "MEDIUMINT", "BIGINT", "INTU UNSIGNED", "INT"]
+        if self.type.upper() not in valid_types:
+            raise ValueError("Invalid integer type: {self.type}")
 
     # TODO: Implement a method to get the SQL representation of the integer type (e.g., "INTEGER", "TINYINT", ...)
     def to_sql(self):
-        pass
+        if self.length is not None:
+            return f"{self.type}({self.length})"
+        return self.type
 
 
 class String:
@@ -49,11 +53,16 @@ class String:
 
     # TODO: Implement a method to validate if the length is a positive integer and within valid database constraints
     def validate_length(self):
-        pass
+        if self.length is not None:
+            if not isinstance(self.length, int) or self.length <= 0:
+                raise ValueError(
+                    f"Length must be a positive integer, got {self.length}")
 
     # TODO: Implement a method to get the SQL representation of the string type, including length if provided (e.g., "TEXT(255), VARCHAR(255), CHAR(2) ...")
     def to_sql(self):
-        pass
+        if self.length is not None:
+            return f"{self.type}({self.length})"
+        return self.type
 
 class Float:
     def __init__(self, type='FLOAT'):
@@ -61,11 +70,14 @@ class Float:
 
     # TODO: Implement a method to validate if the float type fits the allowed precision for the database (e.g., not exceeding maximum limits)
     def validate(self):
-        pass
+        valid_types = ["FLOAT", "DOUBLE", "REAL",
+                       "DECIMAL", "DECIMAL UNSIGNED"]
+        if self.type.upper() not in valid_types:
+            raise ValueError(f"{self.type} is not a valid float type")
 
     # TODO: Implement a method to get the SQL representation of the float type (e.g., "REAL")
     def to_sql(self):
-        pass
+        return self.type
 
 class Boolean:
     def __init__(self):
@@ -73,11 +85,12 @@ class Boolean:
 
     # TODO: Implement a method to validate if the boolean type is correctly represented (should only allow True, False, or NULL)
     def validate(self):
-        pass
+        if self.type != "BOOLEAN":
+            raise ValueError(f"{self.type} is not a valid boolean type")
 
     # TODO: Implement a method to get the SQL representation of the boolean type (e.g., "BOOLEAN")
     def to_sql(self):
-        pass
+        return self.type
 
 class Date:
     def __init__(self, type='DATE'):
@@ -85,11 +98,13 @@ class Date:
 
     # TODO: Implement a method to validate if the date type is correctly formatted (e.g., for DATE: "YYYY-MM-DD")
     def validate(self):
-        pass
+        valid_types = ["DATE", "DATETIME", "TIMESTAMP", "TIME"]
+        if self.type.upper() not in valid_types:
+            raise ValueError(f"{self.type} is not a valid date/time type")
 
     # TODO: Implement a method to get the SQL representation of the date type (e.g., "DATE", "TIMESTAMP", "DATETIME"...)
     def to_sql(self):
-        pass
+        return self.type
 
 class Blob:
     def __init__(self):
@@ -97,8 +112,10 @@ class Blob:
 
     # TODO: Implement a method to validate if the BLOB type is appropriately used for binary data storage
     def validate(self):
-        pass
+        if value is None or isinstance(value, bytes):
+            return True
+        raise ValueError("BLOB columns store binary data (bytes)")
 
     # TODO: Implement a method to get the SQL representation of the BLOB type (e.g., "BLOB")
     def to_sql(self):
-        pass
+        return "BLOB"

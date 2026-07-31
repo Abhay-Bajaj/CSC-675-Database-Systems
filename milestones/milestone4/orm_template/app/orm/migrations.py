@@ -31,7 +31,7 @@ class Migrations:
             - Ensure the connection and cursor are properly closed after the operation.
             - Commit the transaction if successful, and rollback on failure.
         """
-        pass
+        
 
     @classmethod
     def add_column(cls, table_name, column_name, column_type):
@@ -43,7 +43,7 @@ class Migrations:
             - Ensure the connection and cursor are properly closed after the operation.
             - Commit the transaction if successful, and rollback on failure.
         """
-        pass
+      
 
     @classmethod
     def remove_column(cls, table_name, column_name):
@@ -55,7 +55,7 @@ class Migrations:
             - Ensure the connection and cursor are properly closed after the operation.
             - Commit the transaction if successful, and rollback on failure.
         """
-        pass
+        
 
     @classmethod
     def rename_column(cls, table_name, old_column_name, new_column_name):
