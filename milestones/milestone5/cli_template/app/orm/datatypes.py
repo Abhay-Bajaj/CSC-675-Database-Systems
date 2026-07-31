@@ -30,92 +30,150 @@
 
 class Integer:
     def __init__(self, type="INTEGER", length=None):
-        self.type = type
+        self.type = type.upper()
         self.length = length
+        self.validate()
 
-    # TODO: Implement a method to validate if the integer type is within valid ranges (e.g., for different database systems)
     def validate(self):
-        valid_types = ["INTEGER", "TINYINT", "SMALLINT", "MEDIUMINT", "BIGINT", "INTU UNSIGNED", "INT"]
-        if self.type.upper() not in valid_types:
-            raise ValueError("Invalid integer type: {self.type}")
+        valid_types = [
+            "INTEGER",
+            "INT",
+            "TINYINT",
+            "SMALLINT",
+            "MEDIUMINT",
+            "BIGINT",
+            "INT UNSIGNED",
+            "INTEGER UNSIGNED",
+            "TINYINT UNSIGNED",
+            "SMALLINT UNSIGNED",
+            "MEDIUMINT UNSIGNED",
+            "BIGINT UNSIGNED"
+        ]
 
-    # TODO: Implement a method to get the SQL representation of the integer type (e.g., "INTEGER", "TINYINT", ...)
+        if self.type not in valid_types:
+            raise ValueError(f"Invalid integer type: {self.type}")
+
+        if self.length is not None:
+            if not isinstance(self.length, int) or self.length <= 0:
+                raise ValueError(
+                    f"Length must be a positive integer, got {self.length}"
+                )
+
+        return True
+
     def to_sql(self):
+        self.validate()
+
         if self.length is not None:
             return f"{self.type}({self.length})"
+
         return self.type
 
 
 class String:
-    def __init__(self, type='TEXT', length=None):
-        self.type = type
+    def __init__(self, type="TEXT", length=None):
+        self.type = type.upper()
         self.length = length
+        self.validate()
 
-    # TODO: Implement a method to validate if the length is a positive integer and within valid database constraints
-    def validate_length(self):
+    def validate(self):
+        valid_types = [
+            "TEXT",
+            "VARCHAR",
+            "CHAR",
+            "LONGTEXT",
+            "MEDIUMTEXT",
+            "TINYTEXT"
+        ]
+
+        if self.type not in valid_types:
+            raise ValueError(f"Invalid string type: {self.type}")
+
         if self.length is not None:
             if not isinstance(self.length, int) or self.length <= 0:
                 raise ValueError(
-                    f"Length must be a positive integer, got {self.length}")
+                    f"Length must be a positive integer, got {self.length}"
+                )
 
-    # TODO: Implement a method to get the SQL representation of the string type, including length if provided (e.g., "TEXT(255), VARCHAR(255), CHAR(2) ...")
+        return True
+
     def to_sql(self):
+        self.validate()
+
         if self.length is not None:
             return f"{self.type}({self.length})"
+
         return self.type
+
 
 class Float:
-    def __init__(self, type='FLOAT'):
-        self.type = type
+    def __init__(self, type="FLOAT"):
+        self.type = type.upper()
+        self.validate()
 
-    # TODO: Implement a method to validate if the float type fits the allowed precision for the database (e.g., not exceeding maximum limits)
     def validate(self):
-        valid_types = ["FLOAT", "DOUBLE", "REAL",
-                       "DECIMAL", "DECIMAL UNSIGNED"]
-        if self.type.upper() not in valid_types:
+        valid_types = [
+            "FLOAT",
+            "DOUBLE",
+            "REAL",
+            "DECIMAL",
+            "DECIMAL UNSIGNED"
+        ]
+
+        if self.type not in valid_types:
             raise ValueError(f"{self.type} is not a valid float type")
 
-    # TODO: Implement a method to get the SQL representation of the float type (e.g., "REAL")
+        return True
+
     def to_sql(self):
+        self.validate()
         return self.type
+
 
 class Boolean:
     def __init__(self):
         self.type = "BOOLEAN"
 
-    # TODO: Implement a method to validate if the boolean type is correctly represented (should only allow True, False, or NULL)
     def validate(self):
         if self.type != "BOOLEAN":
             raise ValueError(f"{self.type} is not a valid boolean type")
 
-    # TODO: Implement a method to get the SQL representation of the boolean type (e.g., "BOOLEAN")
+        return True
+
     def to_sql(self):
+        self.validate()
         return self.type
+
 
 class Date:
-    def __init__(self, type='DATE'):
-        self.type = type
+    def __init__(self, type="DATE"):
+        self.type = type.upper()
+        self.validate()
 
-    # TODO: Implement a method to validate if the date type is correctly formatted (e.g., for DATE: "YYYY-MM-DD")
     def validate(self):
-        valid_types = ["DATE", "DATETIME", "TIMESTAMP", "TIME"]
-        if self.type.upper() not in valid_types:
+        valid_types = [
+            "DATE",
+            "DATETIME",
+            "TIMESTAMP",
+            "TIME"
+        ]
+
+        if self.type not in valid_types:
             raise ValueError(f"{self.type} is not a valid date/time type")
 
-    # TODO: Implement a method to get the SQL representation of the date type (e.g., "DATE", "TIMESTAMP", "DATETIME"...)
+        return True
+
     def to_sql(self):
+        self.validate()
         return self.type
+
 
 class Blob:
     def __init__(self):
         self.type = "BLOB"
 
-    # TODO: Implement a method to validate if the BLOB type is appropriately used for binary data storage
     def validate(self):
-        if value is None or isinstance(value, bytes):
-            return True
-        raise ValueError("BLOB columns store binary data (bytes)")
+        return True
 
-    # TODO: Implement a method to get the SQL representation of the BLOB type (e.g., "BLOB")
     def to_sql(self):
-        return "BLOB"
+        return self.type
